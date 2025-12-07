@@ -1,0 +1,303 @@
+@font-face {
+    font-family: "Hanken Grotesk";
+    src: url(/font/static/HankenGrotesk-Medium.ttf) format("truetype");
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Hanken Grotesk";
+    src: url(/font/static/HankenGrotesk-Bold.ttf) format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Hanken Grotesk";
+    src: url(/font/static/HankenGrotesk-ExtraBold.ttf) format("truetype");
+    font-weight: 800;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Hanken Grotesk";
+    src: url(/font/HankenGrotesk-VariableFont_wght.ttf) format("truetype-variations");
+    font-weight: 500 800;
+    font-style: normal;
+}
+
+:root {
+    /* Primary */
+    --color-red: hsl(0, 100%, 67%);
+    --color-yellow: hsl(39, 100%, 56%);
+    --color-teal: hsl(166, 100%, 37%);
+    --color-blue: hsl(234, 85%, 45%);
+    
+    /* Background variants */
+    --color-red-bg: hsl(0, 100%, 98%);
+    --color-yellow-bg: hsl(39, 100%, 98%);
+    --color-teal-bg: hsl(166, 100%, 98%);
+    --color-blue-bg: hsla(234, 85%, 98%);
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(
+            hsl(252, 100%, 67%),
+            hsl(241, 81%, 54%));
+    --gradient-secondary: linear-gradient(
+            hsla(256, 72%, 46%, 1),
+            hsla(241, 72%, 46%, 0));
+    
+    /* Neutral */
+    --color-white: hsl(0, 0%, 100%);
+    --color-pale-blue: hsl(221, 100%, 96%);
+    --color-lavender: hsl(241, 100%, 89%);
+    --color-dark-blue: hsl(224, 30%, 27%);
+    
+    /* Typography */
+    --font-family: "Hanken Grotesk", sans-serif;
+    
+    /* Font sizes */
+    --font-size-body: calc(18 / 16 * 1rem);
+    --font-size-heading: calc(24 / 16 * 1rem);
+    --font-size-display: calc(52 / 16 * 1rem);
+    --font-size-display-small: calc(36 / 16 * 1rem);
+    --font-size-display-large: calc(64 / 16 * 1rem);
+    
+    /* Font weights */
+    --font-weight-regular: 500;
+    --font-weight-bold: 700;
+    --font-weight-extra-bold: 800;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 2.5rem;
+    
+    /* Border radius */
+    --radius-sm: 10px;
+    --radius-md: 20px;
+    --radius-full: 100vw;
+    --radius-circle: 50%;
+    
+    /* Component sizes */
+    --circle-size-sm: 120px;
+    --circle-size-md: 160px;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    font: inherit;
+}
+
+img,
+svg,
+picture,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--font-family);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    background-color: var(--color-pale-blue);
+    color: var(--color-dark-blue);
+}
+
+@media (min-width: 37.5em) {
+    body {
+        display: grid;
+        place-items: center;
+        padding: var(--spacing-md);
+    }
+}
+
+/* Utility Classes */
+.flow>*+* {
+    margin-top: var(--flow-spacing, 1em);
+}
+
+.flow-sm {
+    --flow-spacing: var(--spacing-xs);
+}
+
+/* Card Component */
+.card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-md);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 37.5em) {
+    .card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 40rem;
+    }
+}
+
+/* Result Section */
+.result {
+    background-image: var(--gradient-primary);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    color: var(--color-lavender);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    text-align: center;
+    display: grid;
+    gap: var(--spacing-sm);
+}
+
+.result__value {
+    color: var(--color-white);
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-extra-bold);
+    line-height: 1;
+    
+    width: var(--circle-size-sm);
+    aspect-ratio: 1;
+    background-image: var(--gradient-secondary);
+    border-radius: var(--radius-circle);
+    margin: 0 auto;
+    padding-block: var(--spacing-lg);
+}
+
+.result__value span {
+    display: block;
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-regular);
+    opacity: 0.7;
+}
+
+.result__title {
+    color: var(--color-white);
+    font-size: var(--font-size-heading);
+    font-weight: var(--font-weight-bold);
+    opacity: 0.7;
+}
+
+.result__subtitle {
+    color: var(--color-white);
+}
+
+@media (min-width: 37.5em) {
+    .result {
+        border-radius: var(--radius-md);
+        gap: var(--spacing-xs);
+    }
+    
+    
+    .result__value {
+        font-size: var(--font-size-display-large);
+        width: var(--circle-size-md);
+    }
+    
+    .result__subtitle {
+        font-size: var(--font-size-display-small);
+    }
+}
+
+/* Summary Section */
+.summary {
+    padding: var(--spacing-lg);
+}
+
+.summary__title {
+    font-size: var(--font-size-heading);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-md);
+}
+
+.summary__list {
+    display: grid;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-lg);
+}
+
+.summary__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+}
+
+.summary__category {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.summary__score {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-dark-blue);
+}
+
+.summary__score span {
+    opacity: 0.5;
+}
+
+/* Category-specific styles */
+.summary__item--reaction {
+    background-color: var(--color-red-bg);
+}
+
+.summary__item--reaction .summary__name {
+    color: var(--color-red);
+}
+
+.summary__item--memory {
+    background-color: var(--color-yellow-bg);
+}
+
+.summary__item--memory .summary__name {
+    color: var(--color-yellow);
+}
+
+.summary__item--verbal {
+    background-color: var(--color-teal-bg);
+}
+
+.summary__item--verbal .summary__name {
+    color: var(--color-teal);
+}
+
+.summary__item--visual {
+    background-color: var(--color-blue-bg);
+}
+
+.summary__item--visual .summary__name {
+    color: var(--color-blue);
+}
+
+/* Button Component */
+.button {
+    width: 100%;
+    padding: var(--spacing-sm);
+    background-color: var(--color-dark-blue);
+    color: var(--color-white);
+    border: none;
+    border-radius: var(--radius-full);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-body);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+    background: var(--gradient-primary);
+    cursor: pointer;
+}

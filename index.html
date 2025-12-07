@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Results summary component</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+
+<body>
+  <main>
+    <article class="card">
+      <!-- Result Section -->
+      <section class="result">
+        <h1 class="result__title">Your Result</h1>
+        
+        <div class="result__value">
+          76
+          <span>of 100</span>
+        </div>
+        
+        <div class="flow flow-sm">
+          <p class="result__subtitle">Great</p>
+          <p class="result__description">You scored higher than 65% of the people who have taken these tests.</p>
+        </div>
+      </section>
+      
+      <!-- Summary Section -->
+      <section class="summary">
+        <h2 class="summary__title">Summary</h2>
+        
+        <div class="summary__list">
+          <!-- Reaction -->
+          <div class="summary__item summary__item--reaction">
+            <div class="summary__category">
+              <img src="/images/icon-reaction.svg" alt="" />
+              <p class="summary__name">Reaction</p>
+            </div>
+            <div class="summary__score">
+              80
+              <span>/ 100</span>
+            </div>
+          </div>
+          <!-- Memory -->
+          <div class="summary__item summary__item--memory">
+            <div class="summary__category">
+              <img src="/images/icon-memory.svg" alt="" />
+              <p class="summary__name">Memory</p>
+            </div>
+            <div class="summary__score">
+              92
+              <span>/ 100</span>
+            </div>
+          </div>
+          <!-- Verbal -->
+          <div class="summary__item summary__item--verbal">
+            <div class="summary__category">
+              <img src="/images/icon-verbal.svg" alt="">
+              <p class="summary__name">Verbal</p>
+            </div>
+            <div class="summary__score">
+              61
+              <span>/ 100</span>
+            </div>
+          </div>
+          <!-- Visual -->
+          <div class="summary__item summary__item--visual">
+            <div class="summary__category">
+              <img src="/images/icon-visual.svg" alt="" />
+              <p class="summary__name">Visual</p>
+            </div>
+            <div class="summary__score">
+              72
+              <span>/ 100</span>
+            </div>
+          </div>
+        </div>
+        <button class="button">Continue</button>
+      </section>
+    </article>
+  </main>
+  
+</body>
+
+</html>
